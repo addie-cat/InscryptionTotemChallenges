@@ -1,0 +1,74 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\ascensionicon_activated_aquatic_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_bird_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_canine_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_default_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_feline_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_hooved_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_insect_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_reptile_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_rodent_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_squirrel_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_undead_totem.png" />
+    <None Remove="Assets\default_tribe.png" />
+    <None Remove="Assets\squirrel_tribe.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\ascensionicon_activated_aquatic_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_bird_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_canine_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_default_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_feline_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_hooved_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_insect_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_reptile_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_rodent_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_squirrel_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_undead_totem.png" />
+    <EmbeddedResource Include="Assets\default_tribe.png" />
+    <EmbeddedResource Include="Assets\squirrel_tribe.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\..\..\AppData\Roaming\r2modmanPlus-local\Inscryption\profiles\Default\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Inscryption\Inscryption_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>..\..\..\..\AppData\Roaming\r2modmanPlus-local\Inscryption\profiles\Default\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="InscryptionAPI">
+      <HintPath>..\..\..\..\AppData\Roaming\r2modmanPlus-local\Inscryption\profiles\Default\BepInEx\plugins\API_dev-API\InscryptionAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Sirenix.Serialization">
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Inscryption\Inscryption_Data\Managed\Sirenix.Serialization.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Inscryption\Inscryption_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Inscryption\Inscryption_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Inscryption\Inscryption_Data\Managed\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

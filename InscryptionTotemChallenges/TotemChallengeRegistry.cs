@@ -88,11 +88,13 @@ namespace TotemChallenges
             Texture2D icon = TribeIconHelper.CreateIcon(tribe);
             Texture2D activatedIcon = TribeIconHelper.CreateActivatedIcon(tribe);
 
+            int pointValue = tribe == Tribe.Squirrel ? -10 : -5;
+
             var challenge = ChallengeManager.Add(
                 Plugin.PluginGuid,
                 title,
                 $"You start with the {name} totem head.",
-                -5,
+                pointValue,
                 icon,
                 activatedIcon);
 

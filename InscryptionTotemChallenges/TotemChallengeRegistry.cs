@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using DiskCardGame;
-using HarmonyLib;
 using InscryptionAPI.Ascension;
 using InscryptionAPI.Card;
 using InscryptionAPI.Guid;
-using InscryptionAPI.Totems;
 using UnityEngine;
 
 namespace TotemChallenges
@@ -41,24 +39,30 @@ namespace TotemChallenges
                 RegisterChallenge(tribe, tribe.ToString());
             }
 
-            // Register all discovered custom tribal totems.
-            foreach (var totem in TotemManager.NewTotemTops)
+            // Register all eligible custom tribes.
+            foreach (var tribeInfo in TribeManager.NewTribes)
             {
-                if (totem == null ||
-                    totem.Tribe == Tribe.None ||
-                    ChallengesByTribe.ContainsKey(totem.Tribe))
+                if (tribeInfo == null ||
+                    !tribeInfo.tribeChoice ||
+                    tribeInfo.tribe == Tribe.None ||
+                    ChallengesByTribe.ContainsKey(tribeInfo.tribe))
                 {
                     continue;
                 }
 
-                var tribeInfo = TribeManager.GetCustomTribeInfo(totem.Tribe);
+                // Match InscryptionAPI's own totem eligibility check.
+                bool hasCards = CardManager.AllCardsCopy.Any(
+                    card => card != null && card.IsOfTribe(tribeInfo.tribe));
 
-                string name = tribeInfo?.name ?? totem.Name;
+                if (!hasCards)
+                    continue;
+
+                string name = tribeInfo.name ?? tribeInfo.tribe.ToString();
 
                 name = CultureInfo.InvariantCulture.TextInfo
                     .ToTitleCase(name.Replace('_', ' ').Replace('-', ' '));
 
-                RegisterChallenge(totem.Tribe, name);
+                RegisterChallenge(tribeInfo.tribe, name);
             }
 
             Plugin.Log.LogInfo($"Registered {ChallengesByTribe.Count} totem challenges.");

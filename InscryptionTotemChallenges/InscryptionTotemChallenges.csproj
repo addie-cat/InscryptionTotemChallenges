@@ -6,8 +6,10 @@
 
   <ItemGroup>
     <None Remove="Assets\ascensionicon_activated_aquatic_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_arachnid_totem.png" />
     <None Remove="Assets\ascensionicon_activated_bird_totem.png" />
     <None Remove="Assets\ascensionicon_activated_canine_totem.png" />
+    <None Remove="Assets\ascensionicon_activated_crustacean_totem.png" />
     <None Remove="Assets\ascensionicon_activated_default_totem.png" />
     <None Remove="Assets\ascensionicon_activated_feline_totem.png" />
     <None Remove="Assets\ascensionicon_activated_hooved_totem.png" />
@@ -22,8 +24,10 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Assets\ascensionicon_activated_aquatic_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_arachnid_totem.png" />
     <EmbeddedResource Include="Assets\ascensionicon_activated_bird_totem.png" />
     <EmbeddedResource Include="Assets\ascensionicon_activated_canine_totem.png" />
+    <EmbeddedResource Include="Assets\ascensionicon_activated_crustacean_totem.png" />
     <EmbeddedResource Include="Assets\ascensionicon_activated_default_totem.png" />
     <EmbeddedResource Include="Assets\ascensionicon_activated_feline_totem.png" />
     <EmbeddedResource Include="Assets\ascensionicon_activated_hooved_totem.png" />

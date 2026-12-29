@@ -16,10 +16,8 @@ namespace TotemChallenges
     {
         internal static ManualLogSource Log { get; private set; }
 
-        public const string PluginGuid = "dev.totemchallenges";
-
+        public const string PluginGuid = "addiecat.inscryption.totemchallenges";
         public const string PluginName = "Totem Challenges";
-
         public const string PluginVersion = "1.0.0";
 
         internal static Plugin Instance { get; private set; }

@@ -8,17 +8,14 @@ using System.Linq;
 namespace TotemChallenges
 {
     [BepInDependency("cyantist.inscryption.api")]
-    [BepInPlugin(
-        PluginGuid,
-        PluginName,
-        PluginVersion)]
+    [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log { get; private set; }
 
         public const string PluginGuid = "addiecat.inscryption.totemchallenges";
         public const string PluginName = "Totem Challenges";
-        public const string PluginVersion = "1.0.0";
+        public const string PluginVersion = "1.0.2";
 
         internal static Plugin Instance { get; private set; }
 

@@ -1,6 +1,6 @@
 {
     "name": "TotemChallenges",
-    "version_number": "1.0.0",
+    "version_number": "1.0.1",
     "website_url": "https://github.com/addie-cat/InscryptionTotemChallenges",
     "description": "Adds antichallenges to KCM that allow starting a run with the totem head of a chosen tribe.  Compatible with modded tribes!",
     "dependencies": [

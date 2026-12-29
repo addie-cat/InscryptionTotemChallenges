@@ -12,7 +12,9 @@ namespace TotemChallenges
         internal static void Initialize()
         {
             if (subscribed)
+            {
                 return;
+            }
 
             ChallengeManager.ModifyChallenges += OrderTotemChallenges;
 

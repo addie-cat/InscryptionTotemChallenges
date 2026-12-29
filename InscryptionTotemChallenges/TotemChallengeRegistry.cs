@@ -7,6 +7,7 @@ using InscryptionAPI.Ascension;
 using InscryptionAPI.Card;
 using InscryptionAPI.Guid;
 using UnityEngine;
+using BepInEx.Bootstrap;
 
 namespace TotemChallenges
 {
@@ -14,19 +15,19 @@ namespace TotemChallenges
     {
         private static bool registered;
 
-        internal static readonly Dictionary<Tribe, AscensionChallenge>
-            ChallengesByTribe = new Dictionary<Tribe, AscensionChallenge>();
+        internal static readonly Dictionary<Tribe, AscensionChallenge> ChallengesByTribe = new Dictionary<Tribe, AscensionChallenge>();
 
 
         internal static void RegisterChallenges()
         {
             if (registered)
+            {
                 return;
+            }
 
             Texture2D icon = Resources.Load<Texture2D>("art/ui/ascension/ascensionicon_totems");
 
-            Texture2D activatedIcon =
-                ChallengeManager.HAPPY_ACTIVATED_SPRITE;
+            Texture2D activatedIcon = ChallengeManager.HAPPY_ACTIVATED_SPRITE;
 
             // Register vanilla tribal totems.
             var vanillaTribes = GuidManager.GetValues<Tribe>()
@@ -39,28 +40,47 @@ namespace TotemChallenges
                 RegisterChallenge(tribe, tribe.ToString());
             }
 
+            bool crossCompatPresent = Chainloader.PluginInfos.ContainsKey("addiecat.inscryption.crosscompat");
+            bool hasCanonicalBotRodent = TribeManager.NewTribes.Any(info => 
+                info.guid == "Lily.BOT" && string.Equals(info.name, "rodent", StringComparison.OrdinalIgnoreCase));
+
             // Register all eligible custom tribes.
             foreach (var tribeInfo in TribeManager.NewTribes)
             {
-                if (tribeInfo == null ||
-                    !tribeInfo.tribeChoice ||
+                if (tribeInfo == null || 
+                    !tribeInfo.tribeChoice || 
                     tribeInfo.tribe == Tribe.None ||
                     ChallengesByTribe.ContainsKey(tribeInfo.tribe))
                 {
                     continue;
                 }
 
-                // Match InscryptionAPI's own totem eligibility check.
-                bool hasCards = CardManager.AllCardsCopy.Any(
-                    card => card != null && card.IsOfTribe(tribeInfo.tribe));
+
+
+                // This is gross and I do not like it.
+                // Would prefer to handle duplicate tribes more gracefully.
+                // If BOT Rodent and Sigilarium rodent both exist and Cross-Compat is installed, dont register a challenge 
+                // for the duplicate rodent tribe.
+                // We have to do this because we can't guarantee that the tribe migration / tribeChoice
+                // disable has happened in cross-compat before we get here.
+                if (crossCompatPresent && hasCanonicalBotRodent && tribeInfo.guid == "nevernamed.inscryption.sigils" &&
+                    string.Equals(tribeInfo.name, "Rodent", StringComparison.OrdinalIgnoreCase))
+                {
+                    Plugin.Log.LogInfo("Skipping legacy Sigilarium Rodent: Cross-Compat and Bundle of Totems Rodent are present.");
+                    continue;
+                }
+
+                // Mirrors InscryptionAPI's totem eligibility check.
+                bool hasCards = CardManager.AllCardsCopy.Any(card => card != null && card.IsOfTribe(tribeInfo.tribe));
 
                 if (!hasCards)
+                {
                     continue;
+                }
 
                 string name = tribeInfo.name ?? tribeInfo.tribe.ToString();
 
-                name = CultureInfo.InvariantCulture.TextInfo
-                    .ToTitleCase(name.Replace('_', ' ').Replace('-', ' '));
+                name = CultureInfo.InvariantCulture.TextInfo.ToTitleCase(name.Replace('_', ' ').Replace('-', ' '));
 
                 RegisterChallenge(tribeInfo.tribe, name);
             }

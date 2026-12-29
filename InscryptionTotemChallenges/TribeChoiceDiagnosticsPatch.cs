@@ -7,24 +7,18 @@ using InscryptionAPI.Helpers;
 
 namespace TotemChallenges
 {
-    [HarmonyPatch(
-        typeof(Part1CardChoiceGenerator),
-        "GenerateTribeChoices")]
+    [HarmonyPatch(typeof(Part1CardChoiceGenerator), "GenerateTribeChoices")]
     internal static class TribeChoiceDiagnosticsPatch
     {
         [HarmonyPostfix]
-        private static void Postfix(
-            int randomSeed,
-            ref List<CardChoice> __result)
+        private static void Postfix(int randomSeed, ref List<CardChoice> __result)
         {
             var region = RunState.CurrentMapRegion;
 
-            string dominantTribes = region == null
-                ? "<null>"
+            string dominantTribes = region == null ? "<null>"
                 : string.Join(", ", region.dominantTribes.Select(t => t.ToString()));
 
-            string originalSelection = __result == null
-                ? "<null>"
+            string originalSelection = __result == null ? "<null>"
                 : string.Join(", ", __result.Select(c => c.tribe.ToString()));
 
             // Gather all cards eligible for Kin choices.

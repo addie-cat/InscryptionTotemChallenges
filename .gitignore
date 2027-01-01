@@ -8,6 +8,7 @@
 # .NET build output
 [Bb]in/
 [Oo]bj/
+[Dd]ist/
 
 # Test output
 [Tt]est[Rr]esult*/
